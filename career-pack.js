@@ -1,11 +1,11 @@
 window.careerCharacters = {
   Candidate: {
-    name: 'Candidate', displayName: 'Wenhua · 应聘者', voice: 'Ryan · British voice',
-    photo: 'images/career-candidate-20261204.jpg', trait: 'Candidate · your practice role', accent: 'candidate',
+    name: 'Candidate', displayName: 'Wenhua', voice: 'Ryan · British voice',
+    photo: 'images/career-candidate-20261204.jpg', accent: 'candidate',
   },
   Interviewer: {
-    name: 'Interviewer', displayName: 'Interviewer · 面试官', voice: 'Thomas · British voice',
-    photo: 'images/career-interviewer-20261204.png', trait: 'Interviewer · thoughtful follow-ups', accent: 'interviewer',
+    name: 'Interviewer', displayName: 'Interviewer', voice: 'Thomas · British voice',
+    photo: 'images/career-interviewer-20261204.png', accent: 'interviewer',
   },
 };
 
