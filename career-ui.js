@@ -2,7 +2,6 @@ let careerPractice = false;
 let careerAllowedAnswer = -1;
 let careerGatedLine = null;
 let careerFrame = null;
-let careerWord = null;
 const careerRevealed = new Set();
 
 function topicChapters() {
@@ -37,19 +36,6 @@ function escapeCareerText(text) {
   return text.replace(/[&<>"']/g, character => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[character]));
 }
 
-function transcriptEnglish(text, index) {
-  const words = activeSession.topic === 'career' && timingReady && timing[index]?.words;
-  if (!words) return escapeCareerText(text);
-  let cursor = 0;
-  let html = '';
-  for (const [wordIndex, word] of words.entries()) {
-    html += escapeCareerText(text.slice(cursor, word.charStart));
-    html += `<span class="career-word" data-word="${wordIndex}">${escapeCareerText(text.slice(word.charStart, word.charEnd))}</span>`;
-    cursor = word.charEnd;
-  }
-  return html + escapeCareerText(text.slice(cursor));
-}
-
 function revealCareerAnswer(index) {
   if (dialogue[index]?.[0] !== 'Candidate') return;
   careerRevealed.add(index);
@@ -80,19 +66,9 @@ function careerGateResponse(time) {
   return true;
 }
 
-function paintCareerWord() {
-  const words = activeSession.topic === 'career' && timingReady && timing[current]?.words;
-  const index = words ? words.findIndex(word => audio.currentTime >= word.start && audio.currentTime < word.end) : -1;
-  const next = index < 0 ? null : lines.children[current]?.querySelector(`[data-word="${index}"]`);
-  if (next === careerWord) return;
-  careerWord?.classList.remove('speaking-word');
-  careerWord = next;
-  careerWord?.classList.add('speaking-word');
-}
-
 function careerPlaybackFrame() {
   careerFrame = null;
-  if (activeSession.topic !== 'career' || audio.paused) return;
+  if (activeSession.topic !== 'career' || !careerPractice || audio.paused) return;
   update();
   if (!audio.paused) careerFrame = requestAnimationFrame(careerPlaybackFrame);
 }
@@ -103,7 +79,6 @@ function renderCareerSession() {
   careerAllowedAnswer = -1;
   careerGatedLine = null;
   careerRevealed.clear();
-  careerWord = null;
   document.body.classList.toggle('career-mode', career);
   document.body.classList.toggle('practice-mode', careerPractice);
   document.querySelector('#careerStudy').hidden = !career;
@@ -164,7 +139,7 @@ document.querySelector('#revealAnswer').addEventListener('click', () => {
 });
 
 document.querySelector('#audio').addEventListener('play', () => {
-  if (activeSession.topic === 'career' && careerFrame === null) {
+  if (activeSession.topic === 'career' && careerPractice && careerFrame === null) {
     careerFrame = requestAnimationFrame(careerPlaybackFrame);
   }
 });

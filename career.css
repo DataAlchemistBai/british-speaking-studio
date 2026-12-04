@@ -6,15 +6,6 @@
 .topic-button span{font-size:.88rem;line-height:1.45}
 .topic-button.active{border-color:var(--amber);box-shadow:inset 0 -3px var(--amber)}
 .topic-button:focus-visible,.expression:focus-visible{outline:3px solid var(--ryan);outline-offset:3px}
-.career-mode .title{font-size:clamp(1.9rem,3.1vw,2.75rem)}
-.career-mode .english{font-size:1.32rem;line-height:1.65;letter-spacing:0}
-.career-mode .library-title{line-height:1.5}
-.career-mode .session-card strong{white-space:normal;line-height:1.4;font-size:.95rem}
-.career-mode .card-description{font-size:.85rem}
-.career-mode .card-kicker{font-size:.75rem}
-.career-mode .chapter-name{font-size:.94rem}
-.career-mode .chapter-count{font-size:.8rem}
-.career-mode .session-cards{max-height:230px}
 .portrait.candidate{--portrait:#96d6ff}
 .portrait.interviewer{--portrait:#83d9c8}
 .portrait.candidate img{object-position:center 42%}
@@ -25,7 +16,6 @@
 .interviewer .who,.line.interviewer .line-marker{color:#83d9c8}
 .light-theme .candidate .who,.light-theme .line.candidate .line-marker{color:#225f90}
 .light-theme .interviewer .who,.light-theme .line.interviewer .line-marker{color:#20685c}
-.career-word.speaking-word{background:#f3bd68;color:#172539;border-radius:4px;box-shadow:0 0 0 2px #f3bd68}
 .practice-status{margin:0;padding:13px 28px;border-bottom:1px solid var(--line);font-size:.94rem;line-height:1.55;color:var(--muted)}
 .answer-placeholder{display:none;color:var(--muted);font-size:1.08rem;line-height:1.7}
 .practice-mode .line.candidate:not(.answer-visible) .english,.practice-mode .line.candidate:not(.answer-visible) .chinese{display:none}
@@ -50,12 +40,7 @@
   .topic-button{padding:13px 12px;border-radius:13px}
   .topic-button strong{font-size:.98rem}
   .topic-button span{font-size:.8rem}
-  .career-mode .english{font-size:1.2rem;line-height:1.7}
-  .career-mode .title{font-size:1.95rem}
   .career-study{padding:21px 18px}
   .expression-grid{grid-template-columns:1fr}
   .practice-status{padding:12px 20px}
-  .career-mode .transport{position:sticky;bottom:10px;z-index:3;border-radius:18px;background:var(--panel);padding:7px;gap:5px;grid-template-columns:32px 32px minmax(0,1fr) 32px 32px}
-  .career-mode .transport .play{font-size:.88rem;height:52px;gap:5px}
-  .career-mode .transport .icon-btn{height:38px}
 }
