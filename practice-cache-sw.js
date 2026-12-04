@@ -1,5 +1,5 @@
 const CACHE_NAME='british-speaking-studio-practice-v1';
-const CACHEABLE=/\/(?:audio|images)\/|\/timings(?:-trial-\d+)?\.json$/;
+const CACHEABLE=/\/(?:audio|images|timings)\/|\/timings(?:-trial-\d+)?\.json$/;
 
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(name=>name.startsWith('british-speaking-studio-practice-')&&name!==CACHE_NAME).map(name=>caches.delete(name)));await self.clients.claim()})()));

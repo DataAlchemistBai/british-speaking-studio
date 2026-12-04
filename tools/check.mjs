@@ -8,6 +8,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const context = vm.createContext({window:{}});
 vm.runInContext(fs.readFileSync(path.join(root, 'practice-pack.js'), 'utf8'), context);
+vm.runInContext(fs.readFileSync(path.join(root, 'career-pack.js'), 'utf8'), context);
+new vm.Script(fs.readFileSync(path.join(root, 'career-ui.js'), 'utf8'));
 const inline = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(match => !/\bsrc\s*=/.test(match[1])).map(match => match[2]);
 inline.forEach(source => new vm.Script(source));
 new vm.Script(fs.readFileSync(path.join(root, 'practice-cache-sw.js'), 'utf8'));
@@ -17,9 +19,13 @@ const dataEnd = app.indexOf('let activeChapter');
 assert(dataEnd > 0, 'Missing end of lesson declarations');
 vm.runInContext(app.slice(0, dataEnd) + '\nglobalThis.lessons={sessions,characters};', context);
 const {sessions,characters} = context.lessons;
-assert.equal(sessions.length, 36);
+assert.equal(sessions.length, 40);
+assert.equal(sessions.filter(card => card.topic === 'stories').length, 36);
+assert.equal(sessions.filter(card => card.topic === 'career').length, 4);
 assert.equal(new Set(sessions.map(card => card.id)).size, sessions.length);
-assert.equal(Object.keys(characters).length, 6);
+assert.equal(Object.keys(context.window.speakingCharacters).length, 6);
+assert.equal(Object.keys(context.window.careerCharacters).length, 2);
+assert.equal(Object.keys(characters).length, 8);
 const checkAsset = relative => { assert(!path.isAbsolute(relative) && !relative.includes('..')); assert(fs.statSync(path.join(root, relative)).isFile(), relative); };
 for (const person of Object.values(characters)) checkAsset(person.photo);
 for (const card of sessions) {
@@ -37,6 +43,24 @@ for (const card of sessions) {
     previous = item.end;
   });
   assert(Math.abs(previous - timing.duration) < .1, `${card.id}: duration`);
+  if (card.topic === 'career') {
+    assert.equal(card.speakers.length, 2);
+    assert.equal(card.expressions.length, 6);
+    assert.equal(card.answerMap.length, 4);
+    card.dialogue.forEach(([speaker,text], index) => {
+      assert.equal(speaker, index % 2 === 0 ? 'Interviewer' : 'Candidate');
+      let cursor = 0;
+      for (const word of timing.items[index].words) {
+        assert(word.start >= timing.items[index].start && word.end <= timing.items[index].end + .001);
+        assert(word.end > word.start && word.charStart >= cursor && word.charEnd <= text.length);
+        assert.equal(text.slice(word.charStart, word.charEnd), word.text);
+        assert(!text.slice(cursor, word.charStart).match(/[\p{L}\p{N}]/u), `${card.id}: missing spoken word`);
+        cursor = word.charEnd;
+      }
+      assert(!text.slice(cursor).match(/[\p{L}\p{N}]/u));
+    });
+    for (const expression of card.expressions) assert(card.dialogue[expression.line]);
+  }
 }
 
 class Element {

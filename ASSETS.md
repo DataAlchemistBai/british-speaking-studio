@@ -10,7 +10,7 @@ The six characters are fictional adults. Their names, jobs, ages, romantic relat
 
 ## Audio
 
-The 36 MP3 files are synthesized dialogue recordings supplied with the project for language practice. There is no microphone recording, live voice cloning or voice-model download in this repository.
+The 40 MP3 files are synthesized dialogue recordings supplied with the project for language practice: 36 story cards and four career cards. There is no microphone recording, live voice cloning or voice-model download in this repository.
 
 The existing recordings were prepared using these voice profiles:
 
@@ -22,6 +22,8 @@ The existing recordings were prepared using these voice profiles:
 | Kai | en-GB-RyanNeural | +5Hz |
 | Grant | en-GB-ThomasNeural | -14Hz |
 | Dean | en-GB-RyanNeural | -12Hz |
+| Career candidate | en-GB-RyanNeural | -2Hz |
+| Career interviewer | en-GB-ThomasNeural | -6Hz |
 
 All retain rate `-8%`. Different pitch profiles are not independent voice models; Miles has the established Irish accent. The `130wpm` filename suffix is historical, not a measured speed guarantee.
 
@@ -34,4 +36,10 @@ The MIT grant does not convey ownership of, access to or a license for third-par
 - The user's personal context/profile and private conversation history.
 - Intermediate sentence caches, temporary files and previous deployment archives.
 
-The story notes contain only the fictional cast and authoring continuity. Browser progress and cached practice assets stay in each visitor's own browser and are not exported to GitHub.
+The story notes contain only the fictional cast and authoring continuity. Career dialogue uses the owner's supplied professional experience and case material. Browser progress and cached practice assets stay in each visitor's own browser and are not exported to GitHub.
+
+## Career role images
+
+The career candidate uses the owner's supplied motorcycle image, copied as `images/career-candidate-20261204.jpg`. It is a chosen practice avatar. The interviewer uses `images/career-interviewer-20261204.png`, extracted and perspective-corrected from the owner's photograph of a tablet using built-in imagegen. This second image is an AI-assisted reconstruction of the screen photograph, with the tablet and surrounding room removed. The two pictures are role illustrations, not evidence that either photographed person participated in the owner's projects or interviews. The earlier provenance statement about the six story images does not establish the origin of these newly supplied role images.
+
+The image-edit prompt asked to extract only the photograph inside the screen, straighten its perspective, remove the bezel, stylus and surroundings, and preserve the pictured man's face, expression, clothing, phone and blue background, framed around the head, shoulders and hand. Original tablet capture and resume contact details are excluded from the public repository.
